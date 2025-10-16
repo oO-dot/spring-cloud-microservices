@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: eclient2
+  profiles:
+    active: micro
+
+  # для считывания своего файла .yml  Мы указываем optional:configserver: + строка где запущен эукземпляр нашего github config сервера. Должен совпадать с портом что прописали в application.yml в github-config-server
+  config:
+    import: configserver:http://localhost:8888

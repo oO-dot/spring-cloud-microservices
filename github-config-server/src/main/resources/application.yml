@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: github-config-server
+  cloud:
+    config:
+      server:
+        git:
+          # доступ к git репозиторию
+          uri: https://github.com/oO-dot/prop-test.git
+          # клонировать удаленный git репозиторий в локальный git (чтобы не делать вручную)
+          clone-on-start: true
+          # куда будет клонироваться удаленный репозиторий
+          basedir: C:/Users/Dsa/Desktop/config-repo
+          # для private репозитория потребуется логин-token
+          username: oO-dot
+          password: ${GITHUB_TOKEN}
+          # название ветки лучше явно уточнить
+          default-label: main
+
+logging:
+  pattern:
+    console: "%C{1} [%-5level] %d{HH:mm:ss} - %msg%n"
+
+server:
+  port: 8888
